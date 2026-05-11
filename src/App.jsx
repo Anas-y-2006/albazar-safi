@@ -5,6 +5,8 @@ import RequireAdmin from './components/layout/RequireAdmin.jsx';
 import Home from './pages/Home.jsx';
 import Auth from './pages/Auth.jsx';
 import Admin from './pages/Admin.jsx';
+import ProductList from './pages/ProductList.jsx';
+import ProductDetails from './pages/ProductDetails.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 export default function App() {
@@ -13,6 +15,8 @@ export default function App() {
       {/* Customer-facing routes share the storefront Layout (Navbar + Footer). */}
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
+        <Route path="/shop" element={<ProductList />} />
+        <Route path="/product/:id" element={<ProductDetails />} />
         <Route path="/auth" element={<Auth />} />
         <Route path="*" element={<NotFound />} />
       </Route>
