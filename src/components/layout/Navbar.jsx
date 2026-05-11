@@ -17,7 +17,7 @@ const NAV_LINKS = [
   { to: '/shop/bakery', label: 'Bakery' },
   { to: '/shop/dates', label: 'Dates' },
   { to: '/shop/spices', label: 'Spices' },
-  { to: '/shop/fresh-food', label: 'Fresh Food' },
+  { to: '/shop', label: 'Fresh Food' },
 ];
 
 export default function Navbar() {

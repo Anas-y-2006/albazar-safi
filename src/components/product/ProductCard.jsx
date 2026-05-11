@@ -1,10 +1,16 @@
 import { Plus } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useCartStore } from '../../store/useCartStore.js';
 
-// Reusable product tile used on Home and (later) shop/category pages.
-// Keeps the UI premium: soft border, subtle shadow, hover lift, saffron
-// plus-button. Cart wiring is intentionally minimal for this task - the full
-// flow lands with the cart / checkout task.
+// Reusable product tile used on Home, the Product Listing page, and the PDP
+// "Perfect Pairings" strip. Keeps the UI premium: soft border, subtle shadow,
+// hover lift, saffron plus-button.
+//
+// The image + name area acts as a Link to the product detail page. The
+// saffron Plus button is rendered as a sibling (not a child) of the Link so a
+// click on it never bubbles up as a navigation. Its behavior is unchanged
+// from Task 3: call the `onAdd` prop if provided, otherwise push the product
+// onto the cart store.
 export default function ProductCard({ product, onAdd }) {
   const addItem = useCartStore((s) => s.addItem);
 
@@ -23,26 +29,39 @@ export default function ProductCard({ product, onAdd }) {
       ? 'badge-saffron'
       : null;
 
+  const detailPath = `/product/${product.id}`;
+
   return (
     <article className="card-surface group flex flex-col overflow-hidden">
-      <div className="relative aspect-square w-full overflow-hidden bg-cream-200">
-        <img
-          src={product.imageUrl}
-          alt={product.name}
-          loading="lazy"
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-        />
-        {product.badge && badgeClass ? (
-          <span className={`absolute left-3 top-3 ${badgeClass}`}>
-            {product.badge.label}
-          </span>
-        ) : null}
-      </div>
+      <Link
+        to={detailPath}
+        className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-100"
+        aria-label={`View ${product.name}`}
+      >
+        <div className="relative aspect-square w-full overflow-hidden bg-cream-200">
+          <img
+            src={product.imageUrl}
+            alt={product.name}
+            loading="lazy"
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          />
+          {product.badge && badgeClass ? (
+            <span className={`absolute left-3 top-3 ${badgeClass}`}>
+              {product.badge.label}
+            </span>
+          ) : null}
+        </div>
+      </Link>
 
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <h3 className="font-display text-base font-semibold leading-snug text-brand-900">
-          {product.name}
-        </h3>
+        <Link
+          to={detailPath}
+          className="transition hover:text-saffron-700 focus:outline-none focus-visible:text-saffron-700"
+        >
+          <h3 className="font-display text-base font-semibold leading-snug text-brand-900">
+            {product.name}
+          </h3>
+        </Link>
         <p className="line-clamp-2 text-xs text-brand-900/60">
           {product.description}
         </p>
