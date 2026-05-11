@@ -1,0 +1,2 @@
+# Custom React hooks will live here (e.g., useDebounce, useMediaQuery, useSupabaseQuery).
+# Keep this folder co-located with src/ so imports stay short.
