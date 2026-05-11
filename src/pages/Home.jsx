@@ -1,146 +1,188 @@
-import { CATEGORIES, SPECIAL_SECTIONS } from '../lib/constants.js';
+import { Beef, Carrot, Croissant, Flame, Nut } from 'lucide-react';
+import AisleCard from '../components/category/AisleCard.jsx';
+import CategoryTile from '../components/category/CategoryTile.jsx';
+import ProductCard from '../components/product/ProductCard.jsx';
+import { SIGNATURE_ITEMS } from '../lib/mockProducts.js';
+
+// Five highlighted aisles shown on the home page, per the desktop mockup.
+// The full 9-category list continues to live in `src/lib/constants.js` for
+// the dedicated shop / browse surfaces.
+const HOME_AISLES = [
+  { label: 'Vegetables', Icon: Carrot },
+  { label: 'Meat & Seafood', Icon: Beef },
+  { label: 'Bakery', Icon: Croissant },
+  { label: 'Spices', Icon: Flame },
+  { label: 'Dates & Nuts', Icon: Nut },
+];
+
+// Mobile "Explore by Category" tiles - image-led, matching the mockup.
+const MOBILE_CATEGORIES = [
+  {
+    label: 'Dates',
+    imageUrl:
+      'https://images.unsplash.com/photo-1609501676725-7186f017a4b7?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    label: 'Spices',
+    imageUrl:
+      'https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    label: 'Artisanal Bakery',
+    imageUrl:
+      'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80',
+    wide: true,
+  },
+];
+
+const HERO_DESKTOP_IMAGE =
+  'https://images.unsplash.com/photo-1601897655071-f3ad8b4b24ce?auto=format&fit=crop&w=2000&q=80';
+
+const HERO_MOBILE_IMAGE =
+  'https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=1200&q=80';
 
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-br from-brand-900 via-brand-800 to-brand-950"
+      {/* ================= HERO ================= */}
+      {/* Desktop / tablet hero: wide editorial photo with overlay copy. */}
+      <section className="relative hidden min-h-[560px] overflow-hidden md:block">
+        <img
+          src={HERO_DESKTOP_IMAGE}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
         />
-        <div
+        <span
           aria-hidden="true"
-          className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-saffron-500/25 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-saffron-400/15 blur-3xl"
+          className="absolute inset-0 bg-gradient-to-r from-brand-950/80 via-brand-950/55 to-brand-950/10"
         />
 
-        <div className="container-page relative grid gap-10 py-20 text-cream-50 md:grid-cols-2 md:py-28">
-          <div className="flex flex-col justify-center">
-            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-saffron-400/40 bg-brand-950/40 px-3 py-1 text-xs font-medium uppercase tracking-[0.2em] text-saffron-300">
-              <span aria-hidden="true">✦</span>
-              Premium Arab Grocery
+        <div className="container-page relative flex min-h-[560px] items-center py-20">
+          <div className="max-w-xl text-cream-50">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.35em] text-saffron-300">
+              <span aria-hidden="true">&#x2726;</span>
+              Artisanal Selection
             </span>
-            <h1 className="mt-5 font-display text-4xl font-semibold leading-tight text-cream-50 sm:text-5xl md:text-6xl">
-              Fresh from the souq,
+            <h1 className="mt-6 font-display text-5xl font-semibold leading-tight text-cream-50 lg:text-6xl">
+              Savor the
               <br />
-              <span className="text-saffron-400">delivered to your door.</span>
+              Heritage
             </h1>
-            <p className="mt-5 max-w-xl text-base text-cream-200/90 sm:text-lg">
-              Hand-picked dates, fragrant spices, warm bakery, and Middle
-              Eastern staples - curated with care and brought to your home.
+            <p className="mt-5 max-w-md text-base text-cream-100/85 lg:text-lg">
+              Discover curated collections of the finest ingredients,
+              hand-selected to bring the authentic taste of the Gulf to your
+              table.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#shop" className="btn-accent">
-                Shop now
+              <a href="#signature" className="btn-accent">
+                Shop Collection
               </a>
               <a
-                href="#offers"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-cream-100/30 px-5 py-2.5 text-sm font-semibold text-cream-100 transition hover:bg-brand-800"
+                href="#story"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-cream-100/60 px-5 py-2.5 text-sm font-semibold text-cream-50 transition hover:bg-cream-50/10"
               >
-                Today&apos;s offers
+                Our Story
               </a>
             </div>
           </div>
+        </div>
 
-          <div className="relative hidden items-center justify-center md:flex">
-            <div className="relative h-80 w-80 rounded-full border border-saffron-400/30 bg-brand-900/40 shadow-card-hover">
-              <div className="absolute inset-6 rounded-full border border-saffron-400/20" />
-              <div className="absolute inset-12 rounded-full border border-saffron-400/10" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="font-display text-6xl text-saffron-300">
-                  ۞
-                </span>
-              </div>
+        {/* Decorative divider under the hero */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-6 mx-auto h-px w-48 border-t border-dashed border-cream-100/40"
+        />
+      </section>
+
+      {/* Mobile hero card */}
+      <section className="md:hidden">
+        <div className="container-page pt-4">
+          <div className="relative overflow-hidden rounded-2xl shadow-card">
+            <img
+              src={HERO_MOBILE_IMAGE}
+              alt=""
+              className="h-72 w-full object-cover"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-brand-950/85 via-brand-950/40 to-transparent"
+            />
+            <div className="absolute inset-x-0 bottom-0 p-5 text-cream-50">
+              <h1 className="font-display text-2xl font-semibold leading-tight">
+                Curated Artisanal
+                <br />
+                Goods
+              </h1>
+              <p className="mt-2 text-sm text-cream-100/85">
+                Discover the finest selection of dates, spices, and baked
+                goods.
+              </p>
+              <a href="#signature" className="btn-accent mt-4">
+                Shop the Collection
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Category preview */}
-      <section id="shop" className="container-page py-16">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-saffron-600">
-              Shop by category
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-brand-900 sm:text-4xl">
-              Everything your kitchen needs
-            </h2>
-          </div>
+      {/* ================= EXPLORE OUR AISLES (desktop) ================= */}
+      <section className="container-page hidden py-16 md:block">
+        <div className="text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-saffron-600">
+            Browse
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-semibold text-brand-900 sm:text-4xl">
+            Explore Our Aisles
+          </h2>
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {CATEGORIES.map((cat) => (
-            <div
-              key={cat.slug}
-              className="group rounded-2xl border border-cream-300 bg-cream-50 p-5 shadow-card transition hover:-translate-y-0.5 hover:border-saffron-300 hover:shadow-card-hover"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700 transition group-hover:bg-saffron-100 group-hover:text-saffron-700">
-                <span aria-hidden="true" className="font-display text-lg">
-                  {cat.name.charAt(0)}
-                </span>
-              </div>
-              <h3 className="mt-4 font-display text-base font-semibold text-brand-900">
-                {cat.name}
-              </h3>
-              <p className="mt-1 text-xs text-brand-900/60">Browse selection</p>
-            </div>
+        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          {HOME_AISLES.map((aisle) => (
+            <AisleCard
+              key={aisle.label}
+              label={aisle.label}
+              Icon={aisle.Icon}
+            />
           ))}
         </div>
       </section>
 
-      {/* Offers strip */}
-      <section id="offers" className="bg-cream-200/60 py-16">
-        <div className="container-page">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-saffron-700">
-            Featured collections
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-semibold text-brand-900 sm:text-4xl">
-            Seasonal favourites
-          </h2>
+      {/* ================= EXPLORE BY CATEGORY (mobile) ================= */}
+      <section className="container-page py-10 md:hidden">
+        <h2 className="text-center font-display text-2xl font-semibold text-brand-900">
+          Explore by Category
+        </h2>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SPECIAL_SECTIONS.map((s) => (
-              <article
-                key={s.slug}
-                className="flex flex-col justify-between rounded-2xl bg-gradient-to-br from-brand-800 to-brand-950 p-6 text-cream-50 shadow-card-hover"
-              >
-                <div>
-                  <span className="inline-flex rounded-full bg-saffron-500/20 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-saffron-300">
-                    Collection
-                  </span>
-                  <h3 className="mt-3 font-display text-xl font-semibold">
-                    {s.name}
-                  </h3>
-                </div>
-                <p className="mt-6 text-sm text-cream-200/80">
-                  Explore our curated picks - coming soon.
-                </p>
-              </article>
-            ))}
-          </div>
+        <div className="mt-6 grid grid-cols-2 gap-3">
+          {MOBILE_CATEGORIES.map((cat) => (
+            <CategoryTile
+              key={cat.label}
+              label={cat.label}
+              imageUrl={cat.imageUrl}
+              wide={cat.wide}
+            />
+          ))}
         </div>
       </section>
 
-      {/* About placeholder */}
-      <section id="about" className="container-page py-16">
-        <div className="rounded-2xl border border-cream-300 bg-cream-50 p-8 shadow-card sm:p-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-saffron-600">
-            About Al Bazar
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-semibold text-brand-900">
-            A modern take on the traditional souq.
+      {/* ================= SIGNATURE ITEMS ================= */}
+      <section id="signature" className="container-page py-10 md:py-16">
+        <div className="flex items-end justify-between gap-4">
+          <h2 className="font-display text-2xl font-semibold text-brand-900 md:text-3xl">
+            Signature Items
           </h2>
-          <p className="mt-4 max-w-3xl text-base text-brand-900/70">
-            Al Bazar Safi brings the warmth of Middle Eastern groceries online -
-            premium dates, fresh produce, aromatic spices, and pantry staples
-            delivered with the care they deserve. Cash on delivery at launch,
-            more payment options on the way.
-          </p>
+          <a
+            href="/shop"
+            className="text-sm font-semibold text-saffron-600 transition hover:text-saffron-700"
+          >
+            View All
+          </a>
+        </div>
+
+        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3">
+          {SIGNATURE_ITEMS.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
         </div>
       </section>
     </>
